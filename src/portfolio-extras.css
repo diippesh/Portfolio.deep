@@ -1,0 +1,87 @@
+/* Additions for: profile photo hero, capstone projects, expanded toolkit, achievements.
+   Loaded after index.css so these rules extend the existing editorial design. */
+
+/* ---------- Hero: profile photo ---------- */
+.hero-actions{flex-wrap:wrap;row-gap:14px}
+.button-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.button-outline:hover{background:var(--ink);color:var(--paper)}
+.button-outline span{color:var(--orange)}
+.hero-photo{position:relative;width:340px;flex:none}
+.photo-ring{position:absolute;inset:-16px -18px 46px -18px;border:1px solid #cbd0b5;border-radius:190px 190px 26px 26px;transform:rotate(-3deg);z-index:0}
+.photo-frame{position:relative;z-index:1;aspect-ratio:4/5;border-radius:170px 170px 14px 14px;overflow:hidden;background:var(--soft);border:1px solid var(--line);box-shadow:0 26px 60px #10131c24}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-tag{position:absolute;z-index:3;padding:8px 10px;background:var(--paper);border:1px solid var(--line);font:9px/1.5 'DM Mono';letter-spacing:.1em;color:#59615d}
+.tag-a{top:42px;right:-26px}
+.tag-b{bottom:78px;left:-30px}
+.photo-caption{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;margin-top:20px}
+.photo-caption strong{font-size:15px;letter-spacing:-.02em}
+.photo-caption span{font:10px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;color:#6a716f}
+.dark-mode .photo-ring{border-color:#4d5741}
+.dark-mode .photo-tag,.dark-mode .photo-caption span{color:#c1c7c4}
+.dark-mode .photo-frame{box-shadow:0 26px 60px #00000066}
+
+/* ---------- About: achievements ---------- */
+.achievement-card{margin-top:34px}
+
+/* ---------- Experience: tech line ---------- */
+.experience-main>p.exp-tech{font:10px/1.7 'DM Mono';letter-spacing:.04em;text-transform:uppercase;color:#7c828c;margin:26px 0 0}
+
+/* ---------- Capstone projects ---------- */
+.capstone-section{padding:130px 0 40px}
+.capstone-heading{border-bottom:1px solid var(--line)}
+.capstone-title{font-size:clamp(37px,4vw,57px);line-height:1.07;letter-spacing:-.06em;margin:48px 0 46px}
+.capstone-title em{font-family:'Playfair Display',serif;font-weight:600;color:#5f6670;letter-spacing:-.04em}
+.dark-mode .capstone-title em{color:#b8c0ba}
+.capstone-list{display:flex;flex-direction:column;gap:26px}
+.capstone-card{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:46px;background:#10131c;color:#f1f3eb;border-top:4px solid var(--lime);border-radius:4px;box-shadow:0 30px 70px #10131c26}
+.dark-mode .capstone-card{background:#0b0d12;border:1px solid #343a45;border-top:4px solid var(--lime);box-shadow:none}
+.cap-badge{display:inline-block;padding:7px 11px;background:var(--lime);color:#10131c;font:500 10px 'DM Mono';letter-spacing:.1em;text-transform:uppercase}
+.cap-main h3{font-size:clamp(40px,4.4vw,58px);letter-spacing:-.065em;line-height:1;margin-top:26px}
+.cap-subtitle{font:11px 'DM Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin-top:14px}
+.cap-desc{font-size:14.5px;line-height:1.8;color:#b3b8c1;margin-top:24px;max-width:520px}
+.cap-flow{display:flex;flex-wrap:wrap;gap:8px 4px;margin-top:30px}
+.cap-flow span{padding:7px 10px;border:1px solid #3a4150;font:10px 'DM Mono';color:#d4d8cd;white-space:nowrap}
+.cap-flow span:not(:last-child):after{content:'→';margin-left:10px;color:var(--orange)}
+.cap-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.cap-btn{display:inline-flex;align-items:center;gap:22px;padding:15px 20px;border-radius:2px;font:500 12px 'DM Mono';transition:background .2s,color .2s,border-color .2s}
+.cap-btn-primary{background:var(--lime);color:#10131c}
+.cap-btn-primary:hover{background:#e4f98b}
+.cap-btn-ghost{border:1px solid #4a5160;color:#f1f3eb}
+.cap-btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.cap-btn span{color:var(--orange)}
+.cap-side h4{font:500 10px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;color:#8d94a0;padding-bottom:14px;border-bottom:1px solid #2c3240}
+.cap-highlights{list-style:none;margin-top:6px}
+.cap-highlights li{position:relative;padding:12px 0 12px 20px;font-size:13px;line-height:1.7;color:#c4c8cf;border-bottom:1px solid #232937}
+.cap-highlights li:before{content:'+';position:absolute;left:0;top:11px;color:var(--orange);font:16px 'DM Mono'}
+.cap-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+.cap-stack span{padding:7px 9px;border:1px solid #3a4150;color:#d4d8cd;font:10px 'DM Mono'}
+
+/* ---------- More projects ---------- */
+.work-section{padding-top:110px}
+.project-card h2{margin-top:56px}
+
+/* ---------- Toolkit: full skill set ---------- */
+.skills-section .section-wrap{display:block}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px;margin-top:56px}
+
+/* ---------- Navigation fit for the extra link ---------- */
+.nav-links{gap:28px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1000px){
+  .capstone-card{grid-template-columns:1fr;gap:40px;padding:34px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .nav-links{gap:20px}
+}
+@media(max-width:760px){
+  .hero-photo{width:270px;margin:70px auto 0}
+  .tag-a{right:-10px}
+  .tag-b{left:-10px}
+  .capstone-section{padding:85px 0 20px}
+  .capstone-title{margin:36px 0 34px}
+  .capstone-card{padding:26px 22px;gap:34px}
+  .cap-desc{font-size:14px}
+  .cap-flow span{white-space:normal}
+  .skills-grid{grid-template-columns:1fr;margin-top:40px}
+  .work-section{padding-top:80px}
+}
