@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import profileImg from '../profile.png'
 import resumeUrl from '../Deepesh_Bhatiya_Resume.pdf?url'
+import OrbitRing from './Components/Visuals/OrbitRing'
+import AgentNetwork from './Components/Visuals/AgentNetwork'
+import RagPipeline from './Components/Visuals/RagPipeline'
 
 const EMAIL = 'dipeshbhatiya317@gmail.com'
 
@@ -165,12 +168,10 @@ function App() {
             </div>
           </div>
           <div className="hero-photo">
-            <div className="photo-ring" aria-hidden="true" />
+            <OrbitRing />
             <div className="photo-frame">
               <img src={profileImg} alt="Portrait of Deepesh Bhatiya" />
             </div>
-            <div className="photo-tag tag-a" aria-hidden="true">AGENTIC<br />SYSTEMS</div>
-            <div className="photo-tag tag-b" aria-hidden="true">RAG &amp;<br />LLMOPS</div>
             <div className="photo-caption">
               <strong>Deepesh Bhatiya</strong>
               <span>Generative AI Engineer</span>
@@ -189,6 +190,7 @@ function App() {
           <div className="section-heading">
             <p className="eyebrow">01 / About me</p>
             <h2>Curious by nature.<br /><em>Precise by practice.</em></h2>
+            <AgentNetwork />
           </div>
           <div className="about-content">
             <p className="lead-copy">I&apos;m a Generative AI Engineer working where backend engineering meets applied AI, turning messy workflows and unstructured knowledge into systems reliable enough to run a business on.</p>
@@ -215,7 +217,10 @@ function App() {
               <span className="heading-note">The work behind the work</span>
             </div>
             <div className="experience-item">
-              <div className="experience-date">AUG 2025<br />— OCT 2026</div>
+              <div className="experience-aside">
+                <div className="experience-date">AUG 2025<br />— OCT 2026</div>
+                <RagPipeline />
+              </div>
               <div className="experience-main">
                 <p className="role-kicker">Fractal Analytics · Full-time</p>
                 <h2>GenAI Engineer</h2>

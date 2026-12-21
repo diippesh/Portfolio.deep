@@ -1,0 +1,79 @@
+/* Orbiting skill tags + agent network + RAG pipeline visuals.
+   Loaded after portfolio-extras.css. */
+
+/* overflow:hidden on the shell would stop position:sticky from working */
+.site-shell{overflow:clip}
+
+/* ---------- Orbit ring around the photo ---------- */
+.orbit-ring{position:absolute;inset:-16px -18px 46px -18px;transform:rotate(-3deg);z-index:0;pointer-events:none}
+.orbit-ring svg{display:block;overflow:visible}
+.orbit-track{fill:none;stroke:#cbd0b5;stroke-width:1}
+.orbit-light{fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-dasharray:90 910;animation:orbit-light 7s linear infinite;filter:drop-shadow(0 0 5px var(--orange))}
+@keyframes orbit-light{to{stroke-dashoffset:-1000}}
+.orbit-tag{position:absolute;left:0;top:0;z-index:3;padding:7px 11px;border:1px solid var(--line);border-radius:30px;background:var(--paper);color:#59615d;font:500 9px 'DM Mono';letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 20px #10131c1f;will-change:transform}
+.hero-photo .photo-caption{margin-top:34px}
+.dark-mode .orbit-track{stroke:#4d5741}
+.dark-mode .orbit-tag{color:#e1e6df;box-shadow:0 8px 20px #00000066}
+@media(min-width:761px){.hero-photo{margin-right:40px}}
+
+/* ---------- Shared ---------- */
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------- About: agent network ---------- */
+.about-section>.section-heading{align-self:start;position:sticky;top:40px}
+.viz-agents{margin-top:44px;max-width:430px}
+.an-orbit{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 8;transform-origin:210px 200px}
+.an-spin{animation:viz-spin 40s linear infinite}
+.an-spin-back{animation:viz-spin 28s linear infinite reverse}
+@keyframes viz-spin{to{transform:rotate(360deg)}}
+.an-edge{fill:none;stroke:#b9bfa4;stroke-width:1.2}
+.an-out{fill:var(--orange);filter:drop-shadow(0 0 5px var(--orange))}
+.an-in{fill:#8aa52a;filter:drop-shadow(0 0 4px #8aa52a)}
+.an-core{fill:#10131c}
+.an-halo{fill:none;stroke:#8aa52a;stroke-width:1.5;transform-origin:210px 200px;animation:an-halo 2.8s ease-out infinite}
+@keyframes an-halo{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.an-core-title{fill:#d5f269;font:800 18px Manrope,sans-serif;text-anchor:middle}
+.an-core-sub{fill:#b6bbad;font:7px 'DM Mono',monospace;letter-spacing:.1em;text-anchor:middle}
+.an-node{fill:var(--paper);stroke:#b9bfa4}
+.an-status{fill:#80bd45}
+.an-label{fill:var(--ink);font:500 9.5px 'DM Mono',monospace;letter-spacing:.08em;text-anchor:middle}
+.dark-mode .an-edge,.dark-mode .an-node{stroke:#4d5741}
+.dark-mode .an-core{fill:#0b0d12;stroke:#4d5741}
+
+/* ---------- Experience: RAG pipeline ---------- */
+.experience-item{grid-template-columns:300px 1fr;gap:60px;max-width:none}
+.experience-aside{align-self:start;position:sticky;top:30px}
+.viz-rag{margin-top:34px;max-width:300px}
+.rag-beam{animation:rag-beam 3s ease-in-out infinite}
+@keyframes rag-beam{50%{opacity:.35}}
+.rag-link{stroke:#d5f269;stroke-width:1.2;stroke-dasharray:4 6;animation:rag-flow 1s linear infinite}
+@keyframes rag-flow{to{stroke-dashoffset:-10}}
+.rag-slab{animation:rag-float 4s ease-in-out infinite}
+@keyframes rag-float{50%{transform:translateY(-5px)}}
+.rag-top{fill:#1b2130;fill-opacity:.94;stroke:#d5f269;stroke-width:1.2}
+.rag-side{fill:#111622;stroke:#5d6b33}
+.rag-inner{fill:#d5f26912;stroke:#d5f26980}
+.rag-dot{fill:#ff795c;filter:drop-shadow(0 0 6px #ff795c)}
+.rag-particle{fill:#d5f269;filter:drop-shadow(0 0 7px #d5f269)}
+.rag-leader{stroke:#4a5160}
+.rag-name{fill:#f1f3eb;font:500 11px 'DM Mono',monospace;letter-spacing:.08em}
+.rag-note{fill:#8d94a0;font:9px 'DM Mono',monospace}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1000px){
+  .experience-item{grid-template-columns:230px 1fr;gap:36px}
+}
+@media(max-width:760px){
+  .hero-photo{width:240px}
+  .orbit-tag{font-size:8px;padding:6px 8px}
+  .about-section>.section-heading,.experience-aside{position:static}
+  .viz-agents{margin:40px auto 0;max-width:340px}
+  .experience-item{display:block}
+  .viz-rag{margin:0 auto 44px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .orbit-light,.an-spin,.an-spin-back,.an-halo,.rag-beam,.rag-link,.rag-slab{animation:none}
+  .viz-pulse{display:none}
+}
